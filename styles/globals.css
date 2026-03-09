@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-void: #0A0A0F;
+  --color-obsidian: #12111A;
+  --color-aureate: #C9A96E;
+  --color-silk: #F5EFE6;
+  --color-mist: #8C8499;
+  --color-violet-dim: #2E1F4A;
+  --color-shimmer: #E8D5A3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-silk);
+  overflow-x: hidden;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-aureate);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-aureate);
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+/* Selection */
+::selection {
+  background: rgba(201, 169, 110, 0.25);
+  color: var(--color-shimmer);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
